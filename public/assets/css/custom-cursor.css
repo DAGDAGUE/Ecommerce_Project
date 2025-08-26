@@ -1,0 +1,51 @@
+/* Custom Cursor Styles */
+body {
+    cursor: none;
+    /* Hide the default cursor */
+}
+
+.custom-cursor {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #000;
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.2s ease;
+}
+
+.custom-cursor-dot {
+    width: 6px;
+    height: 6px;
+    background: #000;
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+}
+
+/* Hover effect */
+.custom-cursor.hover {
+    transform: scale(1.5);
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Link hover effect */
+a:hover~.custom-cursor {
+    transform: scale(1.5);
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+/* For touch devices */
+@media (hover: none) and (pointer: coarse) {
+    body {
+        cursor: auto;
+    }
+
+    .custom-cursor,
+    .custom-cursor-dot {
+        display: none;
+    }
+}
